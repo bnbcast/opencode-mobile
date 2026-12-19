@@ -13,11 +13,14 @@
         <exclude domain="file" path="support/ComposerAttachments/" />
         <exclude domain="file" path="support/" />
         <exclude domain="file" path="documents/" />
+        <!-- The on-phone server's rootfs, home and provider keys never leave this phone. -->
+        <exclude domain="file" path="standalone/" />
     </cloud-backup>
     <device-transfer>
         <exclude domain="file" path="support/composer-state.json" />
         <exclude domain="file" path="support/ComposerAttachments/" />
         <exclude domain="file" path="support/" />
         <exclude domain="file" path="documents/" />
+        <exclude domain="file" path="standalone/" />
     </device-transfer>
 </data-extraction-rules>

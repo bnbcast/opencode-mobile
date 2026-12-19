@@ -59,6 +59,22 @@ Everything above is a single constant:
 
 Point them at your own deployments and rebuild.
 
+## Security notes
+
+- App backups are off (`android:allowBackup="false"`); secrets live in
+  Keystore-encrypted no-backup files on Android and the Keychain on iOS.
+- The in-app browser has no JavaScript bridge, no file access, blocks mixed
+  content and third-party cookies, and enables WebView debugging only in
+  debug builds.
+- The `selfhost-legacy` branch targets API 28, like Termux, because Android
+  blocks executing a bundled Linux userland for apps targeting 29+. That also
+  means Android applies fewer target-level protections, and Google Play will
+  not accept the APK: install it only from this repository's releases. The app
+  is still sandboxed like any other app.
+- An on-phone server, once bundled, is meant to bind `127.0.0.1` only, keep a
+  random per-install password in the Keystore, and verify the SHA-256 of every
+  bundled asset before running it.
+
 ## Build
 
 ```sh

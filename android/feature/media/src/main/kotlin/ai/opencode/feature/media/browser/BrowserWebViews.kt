@@ -346,6 +346,8 @@ class BrowserWebViews private constructor() {
             mediaPlaybackRequiresUserGesture = true
             allowFileAccess = false
             allowContentAccess = false
+            // Pages never upgrade to a secure origin by mixing in plain HTTP.
+            mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
             // Links that ask for a new window open in this one ([Chrome.onCreateWindow]).
             setSupportMultipleWindows(true)
             javaScriptCanOpenWindowsAutomatically = false
@@ -359,6 +361,8 @@ class BrowserWebViews private constructor() {
         if (WebViewFeature.isFeatureSupported(WebViewFeature.ALGORITHMIC_DARKENING)) {
             WebSettingsCompat.setAlgorithmicDarkeningAllowed(webView.settings, false)
         }
+        // First-party cookies keep logins working; third-party ones only track across sites.
+        android.webkit.CookieManager.getInstance().setAcceptThirdPartyCookies(webView, false)
         webView.isVerticalScrollBarEnabled = true
         webView.contentDescription = null
         if (isDebuggable) WebView.setWebContentsDebuggingEnabled(true)
