@@ -76,6 +76,7 @@ internal class SharedLocationSnapshots(private val context: Context) {
         if (size.width <= 0 || size.height <= 0) return null
         val cacheKey = key(location, size, scale, dark)
         memory.get(cacheKey)?.let { return it }
+        if (!FETCHES_TILES) return null
         val rendered = render(location, size, scale, dark) ?: return null
         memory.put(cacheKey, rendered)
         return rendered
@@ -141,6 +142,8 @@ internal class SharedLocationSnapshots(private val context: Context) {
     }
 
     companion object {
+        /** Whether a spot's map image fetches OpenStreetMap tiles. Fork: off; set true for the upstream behavior. */
+        const val FETCHES_TILES = false
         const val TILE_SIZE = 256
         const val REGION_METERS = 600.0
         const val MAX_ZOOM = 19

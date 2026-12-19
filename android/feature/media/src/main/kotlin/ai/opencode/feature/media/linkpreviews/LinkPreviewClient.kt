@@ -73,8 +73,14 @@ class LinkPreviewClient(
                     SiteIconLoader(fetch = { throw IOException("not connected to internet") }, directory = null),
                 )
             }
+            // Fork: no automatic third-party preview or icon fetches. Links stay tappable.
+            // Set FETCHES_PREVIEWS to true to restore the upstream behavior.
+            if (!FETCHES_PREVIEWS) return@lazy LinkPreviewClient()
             LinkPreviewClient(LinkPreviewLoader.shared, SiteIconLoader.shared)
         }
+
+        /** Whether viewing a link fetches its preview and site icon from the link's own site. */
+        const val FETCHES_PREVIEWS = false
 
         override val testValue: LinkPreviewClient get() = LinkPreviewClient()
     }

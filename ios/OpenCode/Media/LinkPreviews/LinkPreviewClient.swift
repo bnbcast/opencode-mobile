@@ -30,8 +30,14 @@ nonisolated extension LinkPreviewClient: DependencyKey {
       return Self(loader: .shared, icons: SiteIconLoader(fetch: { _ in throw URLError(.notConnectedToInternet) }, directory: nil))
     }
 #endif
+    // Fork: no automatic third-party preview or icon fetches. Links stay tappable.
+    // Set to true to restore the upstream behavior.
+    guard Self.fetchesPreviews else { return Self() }
     return Self(loader: .shared, icons: .shared)
   }
+
+  /// Whether viewing a link fetches its preview and site icon from the link's own site.
+  static let fetchesPreviews = false
 
   static let testValue = Self()
 

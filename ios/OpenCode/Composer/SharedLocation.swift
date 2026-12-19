@@ -624,6 +624,10 @@ nonisolated private final class SnapshotterBox: @unchecked Sendable {
 }
 
 nonisolated private final class SharedLocationSnapshots: @unchecked Sendable {
+  /// Fork: no Apple Maps snapshot requests; a spot shows without its map image.
+  /// Set to true to restore the upstream behavior.
+  static let fetchesMapTiles = false
+
   private let cache: NSCache<NSString, UIImage> = {
     let cache = NSCache<NSString, UIImage>()
     cache.countLimit = 64
@@ -657,6 +661,7 @@ nonisolated private final class SharedLocationSnapshots: @unchecked Sendable {
     guard size.width > 0, size.height > 0 else { return nil }
     let cacheKey = key(for: location, size: size, scale: scale, dark: dark)
     if let cached = cache.object(forKey: cacheKey) { return cached }
+    guard Self.fetchesMapTiles else { return nil }
     guard let rendered = await Self.renderSnapshot(location: location, size: size, scale: scale, dark: dark) else {
       return nil
     }

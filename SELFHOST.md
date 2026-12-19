@@ -10,7 +10,6 @@ The only network traffic left is what you configure:
 | --- | --- | --- |
 | Your OpenCode server | The address you enter (LAN, tailnet, VPS) | Only server you add |
 | AI provider calls | The provider you connect in `/connect` | Only provider you pick |
-| Link previews | x.com, GitHub, YouTube, site icons, map tiles | Only when a message shows such a link or a map |
 | Pairing page | `opencode.ai/pair` opened by your browser | Only when you open the QR link |
 
 ## What was removed
@@ -24,6 +23,8 @@ The only network traffic left is what you configure:
 | iOS feedback | `BELLHOP_REPORT_KEY` for `api.blhp.app` | Empty; the Send Feedback form is not offered |
 | iOS log server | `https://opencode-voice-logs.anomalyco.workers.dev` | `DeveloperMode.base` is nil; nothing uploads |
 | iOS remote notifications | `registerForRemoteNotifications()` after permission | Only when a relay is configured |
+| Link previews & site icons | x.com/YouTube oEmbed, GitHub API, each site's favicon | Off; links stay tappable (`LinkPreviewClient.fetchesPreviews` / `FETCHES_PREVIEWS`) |
+| Location map images | OpenStreetMap tiles (Android), Apple Maps snapshots (iOS) | Off; the spot shows without a map (`SharedLocationSnapshots.FETCHES_TILES` / `fetchesMapTiles`) |
 | Release automation | Play/App Store/relay deploys on schedules | Manual (`workflow_dispatch`) only |
 | CI runners | `blacksmith-8vcpu-ubuntu-2404` | Standard `ubuntu-24.04` |
 
@@ -45,6 +46,10 @@ Everything above is a single constant:
   `DeveloperModeUploads.BASE` (`android/server/.../DeveloperModeUploads.kt`).
 - iOS: `NOTIFY_RELAY_URL` and `BELLHOP_REPORT_KEY` (`ios/Project.swift`),
   `DeveloperMode.base` (`ios/OpenCode/Diagnostics/Traces/DeveloperMode.swift`).
+- Link previews: `LinkPreviewClient.FETCHES_PREVIEWS` (Android),
+  `LinkPreviewClient.fetchesPreviews` (iOS).
+- Map images: `SharedLocationSnapshots.FETCHES_TILES` (Android),
+  `SharedLocationSnapshots.fetchesMapTiles` (iOS).
 
 Point them at your own deployments and rebuild.
 
