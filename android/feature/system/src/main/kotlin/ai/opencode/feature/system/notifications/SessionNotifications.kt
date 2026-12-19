@@ -401,7 +401,7 @@ class SessionNotifications internal constructor(private val tokens: PushTokenPro
     companion object {
         /**
          * The relay's origin. Empty: this build talks to no relay and registers for no push.
-         * Set it to your own self-hosted relay (see relay/README.md) to turn push on.
+         * Set it to your own self-hosted relay to turn push on.
          */
         const val RELAY_URL = ""
 

@@ -39,8 +39,6 @@ The iOS app has no downloads here: it needs macOS and Xcode to build from `ios/`
 | --- | --- | --- |
 | [ios/](ios/) | OpenCode for iOS | SwiftUI, TCA, Tuist-style `Project.swift` |
 | [android/](android/) | OpenCode for Android | Kotlin, Jetpack Compose, Gradle |
-| [relay/](relay/) | Notify relay: completion callbacks to APNs and FCM | Cloudflare Worker, Bun |
-| [packages/voice-logs/](packages/voice-logs/) | Developer voice log sink | TypeScript, Worker |
 
 ## Branches and releases
 
