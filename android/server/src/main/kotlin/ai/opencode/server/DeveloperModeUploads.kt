@@ -36,7 +36,11 @@ import java.util.concurrent.TimeUnit
  * phone's random owner key. Anyone with [webURL] can view them; they expire after 30 days.
  */
 object DeveloperModeUploads {
-    const val BASE = "https://opencode-voice-logs.anomalyco.workers.dev"
+    /**
+     * Empty: nothing uploads and no link is offered. Point it at your own
+     * deployment of `packages/voice-logs` to turn Developer Mode uploads on.
+     */
+    const val BASE = ""
 
     /** This phone's owner key, made once (32 random bytes, hex). Never log it. Call from a reducer or effect. */
     fun owner(): String {
@@ -49,10 +53,10 @@ object DeveloperModeUploads {
     }
 
     /** The owner's page of uploads. Carries the owner key: never log it. */
-    fun webURL(): String = "$BASE/c/${owner()}"
+    fun webURL(): String = if (BASE.isEmpty()) "" else "$BASE/c/${owner()}"
 
     /** One trace's page. Carries the owner key: never log it. */
-    fun traceURL(id: UUID): String = "${webURL()}/t/${id.toString().uppercase(Locale.ROOT)}"
+    fun traceURL(id: UUID): String = if (BASE.isEmpty()) "" else "${webURL()}/t/${id.toString().uppercase(Locale.ROOT)}"
 
     private val client by lazy { OkHttpClient.Builder().callTimeout(30, TimeUnit.SECONDS).build() }
 
@@ -98,6 +102,7 @@ object DeveloperModeUploads {
         policy: RetryPolicy,
         perform: (suspend (Request) -> Response)? = null,
     ): Boolean {
+        if (BASE.isEmpty()) return false
         val owner = owner()
         val url = "$BASE/$path/$owner/${id.toString().uppercase(Locale.ROOT)}"
         return try {

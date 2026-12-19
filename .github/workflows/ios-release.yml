@@ -6,10 +6,8 @@
 name: iOS release
 
 on:
-  schedule:
-    # GitHub cron is UTC. These cover noon and 6 p.m. in both CST and CDT; the hour check drops the
-    # two that don't match.
-    - cron: "0 0,17,18,23 * * *"
+  # The fork has no Xcode Cloud or App Store Connect setup, so no schedule here.
+  # Add the upstream cron back once yours are configured.
   workflow_dispatch:
 
 permissions:

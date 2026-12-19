@@ -13,12 +13,8 @@ name: Relay deploy
 #   another destination.
 # - verify checks the live relay without secrets.
 on:
-  push:
-    branches: [dev, production]
-    paths:
-      - relay/**
-      - .github/release/relay/**
-      - .github/workflows/relay-deploy.yml
+  # The fork has no Cloudflare/AWS relay credentials, so pushes don't deploy.
+  # Add the upstream push trigger back once yours are configured.
   workflow_dispatch:
 
 permissions:

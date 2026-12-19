@@ -16,10 +16,8 @@
 name: Android release
 
 on:
-  schedule:
-    # GitHub cron is UTC. These cover noon and 6 p.m. in both CST and CDT; plan.sh drops the
-    # two that don't match.
-    - cron: "0 0,17,18,23 * * *"
+  # The fork has no Play credentials or release environment, so no schedule here.
+  # Add the upstream cron back once yours are configured.
   workflow_dispatch:
     inputs:
       bump:
@@ -66,7 +64,7 @@ jobs:
   build:
     needs: plan
     if: needs.plan.outputs.skip != 'true'
-    runs-on: blacksmith-8vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     timeout-minutes: 60
     permissions:
       contents: read

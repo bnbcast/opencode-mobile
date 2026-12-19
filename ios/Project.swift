@@ -182,10 +182,12 @@ var openCode = AppTarget(
         <> appStoreConditions
         <> .set("ENABLE_DEBUG_DYLIB", false)
         <> .set("ENABLE_USER_SCRIPT_SANDBOXING", false)
-        <> .set("NOTIFY_RELAY_URL", "https://opencode-notify-relay.anomalyco.workers.dev")
-        // Send Feedback's publishable report key (docs/drawer-and-settings.md#send-feedback): it
-        // can only send feedback to this app. Rotate it here; without it the app offers no form.
-        <> .set("BELLHOP_REPORT_KEY", "bh_pub_3f743ccc1a4dbf282314bf82ef0f3a96e72eb76d032f27e59916d1b4e69a8030")
+        // Empty: no push relay, so the app registers for no push. Point it at your own relay
+        // (relay/README.md) to turn push on.
+        <> .set("NOTIFY_RELAY_URL", "")
+        // Empty: no Send Feedback ingest, so the app offers no form. Set your own Bellhop key
+        // (docs/drawer-and-settings.md#send-feedback) to turn it on.
+        <> .set("BELLHOP_REPORT_KEY", "")
         <> .set("INFOPLIST_FILE", "$(DERIVED_FILE_DIR)/Staged-Info.plist", in: .debug)
         <> .swiftFlags([
             "-Xfrontend", "-warn-long-function-bodies=500",

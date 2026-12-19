@@ -501,7 +501,7 @@ nonisolated struct TraceUploader: Sendable {
   var isEnabled: @Sendable () -> Bool
   var upload: @Sendable (ProblemReportBundle) async -> Bool
   /// The uploaded trace's page (owner key included: never log it).
-  var traceURL: @Sendable (UUID) async -> URL? = { id in DeveloperMode.base.appending(path: "t/\(id.uuidString)") }
+  var traceURL: @Sendable (UUID) async -> URL? = { id in DeveloperMode.base?.appending(path: "t/\(id.uuidString)") }
 }
 
 nonisolated extension TraceUploader: DependencyKey {

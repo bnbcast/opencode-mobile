@@ -882,10 +882,10 @@ actor VoiceDelegatorWorkspace {
       }
       callLogAttached = !files.isEmpty || inlineCallLog != nil
 #if !APP_STORE
-      if callLogAttached, DeveloperMode.isEnabled,
+      if callLogAttached, DeveloperMode.isEnabled, let base = DeveloperMode.base,
          await RetryBudget.bounded(min(start.latency.upload, budget.remaining), { await DeveloperMode.upload(log) }) == true,
          let owner = await MainActor.run(body: { DeveloperMode.owner() }) {
-        callLogURL = DeveloperMode.base.appending(path: "c/\(owner)/\(log.id.uuidString)").absoluteString
+        callLogURL = base.appending(path: "c/\(owner)/\(log.id.uuidString)").absoluteString
       }
 #endif
     }

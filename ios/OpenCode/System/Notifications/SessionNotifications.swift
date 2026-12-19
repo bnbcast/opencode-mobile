@@ -265,7 +265,7 @@ final class SessionNotifications {
       _ = await authorizationTask?.value
     }
     let status = await permissionStatus()
-    if status == .enabled { UIApplication.shared.registerForRemoteNotifications() }
+    if status == .enabled, Self.isAvailable { UIApplication.shared.registerForRemoteNotifications() }
     // A prompt was answered: the badge's remembered answer is out of date.
     badgeAuthorization.refresh()
     return status

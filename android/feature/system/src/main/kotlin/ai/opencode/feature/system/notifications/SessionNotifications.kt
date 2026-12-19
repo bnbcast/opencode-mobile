@@ -399,19 +399,14 @@ class SessionNotifications internal constructor(private val tokens: PushTokenPro
     }
 
     companion object {
-        /** The relay's origin (`NotifyRelayURL`). */
-        const val RELAY_URL = "https://opencode-notify-relay.anomalyco.workers.dev"
-
-        /** The push environment an Android registration asks the relay to seal. */
-        const val FCM_ENVIRONMENT = "fcm"
-
         /**
-         * The push environment the relay seals: [FCM_ENVIRONMENT] when the build carries a Firebase
-         * configuration (FCM can mint tokens), else null and the build offers no notifications.
+         * The relay's origin. Empty: this build talks to no relay and registers for no push.
+         * Set it to your own self-hosted relay (see relay/README.md) to turn push on.
          */
-        val environment: String? by lazy {
-            FCM_ENVIRONMENT.takeIf { FcmPushTokenProvider.isConfigured(dependency(AppContext).applicationContext) }
-        }
+        const val RELAY_URL = ""
+
+        /** The push environment a relay registration seals; none without a push channel. */
+        val environment: String? = null
 
         /** Whether this build can offer notifications at all. */
         val isAvailable: Boolean get() = environment != null && RELAY_URL.toHttpUrlOrNull()?.isHttps == true
@@ -421,7 +416,7 @@ class SessionNotifications internal constructor(private val tokens: PushTokenPro
 
         private val savedKey = SharedKey.keychain("session-notification-callbacks", Saved())
 
-        val shared: SessionNotifications by lazy { SessionNotifications(FcmPushTokenProvider(dependency(AppContext).applicationContext)) }
+        val shared: SessionNotifications by lazy { SessionNotifications(NoPushTokenProvider) }
 
         private val json = Json { ignoreUnknownKeys = true }
 
@@ -494,10 +489,15 @@ class SessionNotifications internal constructor(private val tokens: PushTokenPro
 }
 
 /**
- * The push channel's token, behind an interface. The live provider is FCM's
- * ([FcmPushTokenProvider]); it reports failure at once in a build with no Firebase configuration.
+ * The push channel's token, behind an interface. This build has no push channel
+ * ([NoPushTokenProvider]); a self-hosted build can supply its own.
  */
 fun interface PushTokenProvider {
     /** Asks for the token; exactly one of the callbacks runs, now or later. */
     fun register(onToken: (String) -> Unit, onFailure: () -> Unit)
+}
+
+/** No push channel: there is never a token. */
+object NoPushTokenProvider : PushTokenProvider {
+    override fun register(onToken: (String) -> Unit, onFailure: () -> Unit) = onFailure()
 }

@@ -17,7 +17,9 @@ nonisolated enum DeveloperMode {
 }
 #else
 nonisolated enum DeveloperMode {
-  static let base = URL(string: "https://opencode-voice-logs.anomalyco.workers.dev")!
+  /// Nil: no log server, so nothing uploads. Set your own deployment of
+  /// `packages/voice-logs` to turn uploads on.
+  static let base: URL? = nil
 
   static var isEnabled: Bool {
     @Shared(.developerMode) var enabled
@@ -46,7 +48,8 @@ nonisolated enum DeveloperMode {
   }
 
   @MainActor static var webURL: URL? {
-    owner().map { base.appending(path: "c/\($0)") }
+    guard let base else { return nil }
+    return owner().map { base.appending(path: "c/\($0)") }
   }
 
   /// One trace's page. Carries the owner key: never log it.
@@ -112,6 +115,7 @@ nonisolated enum DeveloperMode {
     policy: RetryPolicy,
     perform: (@Sendable (URLRequest) async throws -> (Data, URLResponse))? = nil
   ) async -> Bool {
+    guard let base else { return false }
     let owner = await MainActor.run { Self.owner() }
     guard let owner else { return false }
     var request = URLRequest(url: base.appending(path: "\(path)/\(owner)/\(id.uuidString)"), timeoutInterval: 30)
