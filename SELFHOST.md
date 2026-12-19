@@ -38,12 +38,6 @@ The local notification, Live Activity, widget, share, voice and diagnostics feat
 untouched: they run on the device and store nothing off it. Diagnostics stay on the phone
 until you export them yourself.
 
-## What still ships as code
-
-The push relay (`relay/`) and the voice log viewer (`packages/voice-logs/`) remain in the
-tree because they are part of the project and can be self-hosted. They are stateless and
-contain no analytics.
-
 ## Turning a feature back on
 
 Everything above is a single constant:

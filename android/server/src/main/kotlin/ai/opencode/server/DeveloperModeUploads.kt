@@ -38,7 +38,7 @@ import java.util.concurrent.TimeUnit
 object DeveloperModeUploads {
     /**
      * Empty: nothing uploads and no link is offered. Point it at your own
-     * deployment of `packages/voice-logs` to turn Developer Mode uploads on.
+     * log server to turn Developer Mode uploads on.
      */
     const val BASE = ""
 

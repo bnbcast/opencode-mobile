@@ -1,6 +1,5 @@
-# Checks every pull request and push to dev. A changes job decides which projects to check, so a
-# relay-only change doesn't build Android. Nothing here holds a secret or an OIDC token. A push to
-# dev that touches android/ also publishes the debug APK as the rolling android/dev-latest
+# Checks every pull request and push to dev. Nothing here holds a secret or an OIDC token. A push
+# to dev that touches android/ also publishes the debug APK as the rolling android/dev-latest
 # pre-release. Releases are android-release.yml and ios-release.yml (iOS builds in Xcode Cloud).
 name: CI
 
@@ -23,7 +22,6 @@ jobs:
     timeout-minutes: 5
     outputs:
       android: ${{ steps.diff.outputs.android }}
-      relay: ${{ steps.diff.outputs.relay }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
@@ -42,7 +40,6 @@ jobs:
           fi
           has() { [ "$files" = all ] || grep -qE "$1" <<< "$files"; }
           if has '^(android/|\.github/(gradle/|workflows/ci\.yml))'; then echo android=true >> "$GITHUB_OUTPUT"; fi
-          if has '^(relay/|\.github/workflows/ci\.yml)'; then echo relay=true >> "$GITHUB_OUTPUT"; fi
 
   android:
     needs: changes
@@ -130,26 +127,6 @@ jobs:
             android/**/build/test-results/
           retention-days: 7
 
-
-  relay:
-    needs: changes
-    if: needs.changes.outputs.relay == 'true'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    defaults:
-      run:
-        working-directory: relay
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
-        with:
-          bun-version: 1.4.4
-      - run: bun install --frozen-lockfile --ignore-scripts
-      - run: bun run typecheck
-      - run: bun test
-      - run: bun run deploy:dry-run
 
   android-dev-latest:
     needs: [changes, android]

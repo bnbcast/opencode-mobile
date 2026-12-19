@@ -17,8 +17,8 @@ nonisolated enum DeveloperMode {
 }
 #else
 nonisolated enum DeveloperMode {
-  /// Nil: no log server, so nothing uploads. Set your own deployment of
-  /// `packages/voice-logs` to turn uploads on.
+  /// Nil: no log server, so nothing uploads. Set your own log server URL
+  /// to turn uploads on.
   static let base: URL? = nil
 
   static var isEnabled: Bool {
