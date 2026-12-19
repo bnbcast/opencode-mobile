@@ -28,7 +28,7 @@ object StandaloneServer {
     const val URL = "http://127.0.0.1:4096"
     const val USERNAME = "opencode"
 
-    private const val ASSETS = "standalone"
+    internal const val ASSETS = "standalone"
     private val passwordKey = SharedKey.keychain<String?>("standalone-server-password", null)
 
     /** Whether this APK carries the server (the build fetched the standalone assets). */
@@ -172,7 +172,7 @@ class StandaloneServerService : Service() {
 
     private fun copyAsset(name: String, to: File) {
         if (to.exists() && to.length() > 0) return
-        assets.open("$ASSETS/$name").use { input -> to.outputStream().use { output -> input.copyTo(output) } }
+        assets.open("${StandaloneServer.ASSETS}/$name").use { input -> to.outputStream().use { output -> input.copyTo(output) } }
     }
 
     private fun notification(text: String) =
