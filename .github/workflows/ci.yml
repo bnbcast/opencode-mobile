@@ -83,6 +83,28 @@ jobs:
         working-directory: android
         run: scripts/check.sh
 
+      # The build's own debug key is made fresh on every runner, so an update
+      # could never install over the last release. Re-sign with the fork's
+      # stable key (kept in Actions secrets) instead.
+      - name: Sign the APK with the fork key
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE_B64" ]; then echo "No signing key configured; keeping the build's own signature."; exit 0; fi
+          echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/opencode.p12"
+          tools="$ANDROID_HOME/build-tools/37.0.0"
+          apk=android/app/build/outputs/apk/debug/app-debug.apk
+          "$tools/apksigner" sign \
+            --ks "$RUNNER_TEMP/opencode.p12" --ks-type PKCS12 \
+            --ks-pass "pass:$KEYSTORE_PASSWORD" --ks-key-alias "$KEY_ALIAS" \
+            --key-pass "pass:$KEY_PASSWORD" \
+            --out "$RUNNER_TEMP/app-signed.apk" "$apk"
+          mv "$RUNNER_TEMP/app-signed.apk" "$apk"
+          "$tools/apksigner" verify --print-certs "$apk"
+
       - name: Name the APK
         run: cp android/app/build/outputs/apk/debug/app-debug.apk "opencode-android-${OC_VERSION_SUFFIX}.apk"
 
