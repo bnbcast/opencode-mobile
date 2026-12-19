@@ -10,7 +10,6 @@ directory is gitignored: run this before building the selfhost-legacy APK.
 
 import hashlib
 import io
-import json
 import lzma
 import os
 import tarfile
@@ -21,14 +20,29 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "app", "src", "main", "assets", "standalone")
 
 TERMUX = "https://packages.termux.dev/apt/termux-main/pool/main"
+# Output name -> (deb URL, the file's name prefix inside it). proot needs the
+# sonames, and the debs carry versioned file names.
 DEBS = {
-    "proot": f"{TERMUX}/p/proot/proot_5.1.107.105_aarch64.deb",
-    "libtalloc.so.2": f"{TERMUX}/libt/libtalloc/libtalloc_2.5.0_aarch64.deb",
-    "libandroid-shmem.so": f"{TERMUX}/liba/libandroid-shmem/libandroid-shmem_0.7_aarch64.deb",
+    "proot": (f"{TERMUX}/p/proot/proot_5.1.107.105_aarch64.deb", "proot"),
+    "libtalloc.so.2": (f"{TERMUX}/libt/libtalloc/libtalloc_2.5.0_aarch64.deb", "libtalloc.so."),
+    "libandroid-shmem.so": (f"{TERMUX}/liba/libandroid-shmem/libandroid-shmem_0.7_aarch64.deb", "libandroid-shmem.so"),
 }
 UBUNTU = "https://cdimage.ubuntu.com/ubuntu-base/releases/24.04/release/ubuntu-base-24.04.5-base-arm64.tar.gz"
-OPENCODE_REPO = "bnbcast/opencode"
-OPENCODE_ARTIFACT = "cli-linux-arm64"
+# The linux-arm64 CLI, published as a release asset (public: no token needed).
+OPENCODE_CLI = "https://github.com/bnbcast/opencode/releases/download/selfhost-v0.1.0/cli-linux-arm64.zip"
+
+
+class StripAuthOnRedirect(urllib.request.HTTPRedirectHandler):
+    """Artifact downloads redirect to a pre-signed storage URL that rejects a bearer token."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        new = super().redirect_request(req, fp, code, msg, headers, newurl)
+        if new is not None and not newurl.startswith("https://api.github.com"):
+            new.remove_header("Authorization")
+        return new
+
+
+opener = urllib.request.build_opener(StripAuthOnRedirect)
 
 
 def download(url, token=None):
@@ -36,7 +50,7 @@ def download(url, token=None):
     if token and "api.github.com" in url:
         request.add_header("Authorization", "Bearer " + token)
         request.add_header("Accept", "application/vnd.github+json")
-    with urllib.request.urlopen(request) as response:
+    with opener.open(request) as response:
         return response.read()
 
 
@@ -71,38 +85,24 @@ def deb_files(data):
     return files
 
 
-def github_artifact(token):
-    request = urllib.request.Request(
-        f"https://api.github.com/repos/{OPENCODE_REPO}/actions/artifacts?per_page=100",
-        headers={"Authorization": "Bearer " + token, "Accept": "application/vnd.github+json", "User-Agent": "opencode-selfhost"},
-    )
-    with urllib.request.urlopen(request) as response:
-        artifacts = json.loads(response.read())["artifacts"]
-    matching = [a for a in artifacts if a["name"] == OPENCODE_ARTIFACT and not a["expired"]]
-    if not matching:
-        raise SystemExit(f"No unexpired {OPENCODE_ARTIFACT} artifact in {OPENCODE_REPO}")
-    newest = max(matching, key=lambda a: a["created_at"])
-    print(f"opencode artifact: id={newest['id']} created={newest['created_at']}")
-    archive = download(newest["archive_download_url"], token)
-    with zipfile.ZipFile(io.BytesIO(archive)) as zipped:
+def opencode_cli():
+    with zipfile.ZipFile(io.BytesIO(download(OPENCODE_CLI))) as zipped:
         for name in zipped.namelist():
             if os.path.basename(name) == "opencode":
                 return zipped.read(name)
-    raise SystemExit("The artifact has no opencode binary")
+    raise SystemExit("The CLI archive has no opencode binary")
 
 
 def main():
     os.makedirs(OUT, exist_ok=True)
-    for name, url in DEBS.items():
+    for name, (url, prefix) in DEBS.items():
         files = deb_files(download(url))
-        if name not in files:
-            raise SystemExit(f"{name} not in {url}: {sorted(files)}")
-        write(name, files[name])
+        matched = [data for base, data in files.items() if base == prefix or base.startswith(prefix)]
+        if not matched:
+            raise SystemExit(f"{prefix} not in {url}: {sorted(files)}")
+        write(name, matched[0])
     write("rootfs.tar.gz", download(UBUNTU))
-    token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
-    if not token:
-        raise SystemExit("GH_TOKEN is needed for the opencode linux-arm64 artifact")
-    write("opencode", github_artifact(token))
+    write("opencode", opencode_cli())
 
 
 if __name__ == "__main__":

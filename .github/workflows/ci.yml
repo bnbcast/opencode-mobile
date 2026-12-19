@@ -84,8 +84,6 @@ jobs:
       - name: Fetch the on-phone server assets
         if: github.ref_name == 'selfhost-legacy'
         working-directory: android
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: python3 scripts/fetch_standalone_assets.py
 
       - name: Check (translations, assemble, lint, unit tests)
