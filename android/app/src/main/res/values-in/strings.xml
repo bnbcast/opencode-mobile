@@ -103,4 +103,9 @@
     <string name="app_server_form_hint_new">Tempel tautan dari `opencode pair --remote` untuk memasangkan, atau gunakan alamat dan kata sandi server OpenCode Anda. Nama pengguna biasanya opencode.</string>
     <string name="app_server_form_hint_edit_paired">Perubahan disimpan setelah server terhubung. Server ini sudah dipasangkan, jadi kata sandinya berupa token sesi; pindai kode pemasangan baru alih-alih mengubahnya.</string>
     <string name="app_server_form_hint_edit">Perubahan disimpan setelah server terhubung.</string>
+    <string name="app_server_form_run_on_phone">Run on this phone</string>
+    <string name="standalone_server_title">OpenCode server</string>
+    <string name="standalone_server_channel">On-phone server</string>
+    <string name="standalone_server_starting">Starting…</string>
+    <string name="standalone_server_running">Running on this phone</string>
 </resources>

@@ -103,4 +103,9 @@
     <string name="app_server_form_hint_new">Dán liên kết do `opencode pair --remote` in ra để ghép cặp, hoặc dùng địa chỉ và mật khẩu của máy chủ OpenCode. Tên người dùng thường là opencode.</string>
     <string name="app_server_form_hint_edit_paired">Thay đổi sẽ được lưu khi kết nối với máy chủ này. Máy chủ đã được ghép cặp nên mật khẩu là mã thông báo phiên; hãy quét mã ghép cặp mới thay vì đổi mật khẩu.</string>
     <string name="app_server_form_hint_edit">Thay đổi sẽ được lưu khi kết nối với máy chủ này.</string>
+    <string name="app_server_form_run_on_phone">Run on this phone</string>
+    <string name="standalone_server_title">OpenCode server</string>
+    <string name="standalone_server_channel">On-phone server</string>
+    <string name="standalone_server_starting">Starting…</string>
+    <string name="standalone_server_running">Running on this phone</string>
 </resources>

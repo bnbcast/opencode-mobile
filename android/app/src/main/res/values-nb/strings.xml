@@ -103,4 +103,9 @@
     <string name="app_server_form_hint_new">Lim inn lenken fra `opencode pair --remote` for å koble sammen, eller bruk adressen og passordet til OpenCode-serveren. Brukernavnet er vanligvis opencode.</string>
     <string name="app_server_form_hint_edit_paired">Endringene lagres når serveren er tilkoblet. Denne serveren ble koblet sammen, så passordet er et sesjonstoken. Skann en ny sammenkoblingskode i stedet for å endre det.</string>
     <string name="app_server_form_hint_edit">Endringene lagres når serveren er tilkoblet.</string>
+    <string name="app_server_form_run_on_phone">Run on this phone</string>
+    <string name="standalone_server_title">OpenCode server</string>
+    <string name="standalone_server_channel">On-phone server</string>
+    <string name="standalone_server_starting">Starting…</string>
+    <string name="standalone_server_running">Running on this phone</string>
 </resources>

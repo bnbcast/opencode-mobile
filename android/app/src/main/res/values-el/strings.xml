@@ -103,4 +103,9 @@
     <string name="app_server_form_hint_new">Για ζευγοποίηση, επικολλήστε τον σύνδεσμο που εμφανίζει η εντολή `opencode pair --remote` ή χρησιμοποιήστε τη διεύθυνση και τον κωδικό πρόσβασης του διακομιστή OpenCode. Το όνομα χρήστη είναι συνήθως opencode.</string>
     <string name="app_server_form_hint_edit_paired">Οι αλλαγές αποθηκεύονται μόλις συνδεθεί ο διακομιστής. Έχει γίνει ζευγοποίηση, οπότε ο κωδικός πρόσβασής του είναι διακριτικό συνεδρίας. Σαρώστε νέο κωδικό ζευγοποίησης αντί να τον αλλάξετε.</string>
     <string name="app_server_form_hint_edit">Οι αλλαγές αποθηκεύονται μόλις συνδεθεί ο διακομιστής.</string>
+    <string name="app_server_form_run_on_phone">Run on this phone</string>
+    <string name="standalone_server_title">OpenCode server</string>
+    <string name="standalone_server_channel">On-phone server</string>
+    <string name="standalone_server_starting">Starting…</string>
+    <string name="standalone_server_running">Running on this phone</string>
 </resources>

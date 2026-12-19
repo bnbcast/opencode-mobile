@@ -2,6 +2,8 @@
 
 The OpenCode apps for iOS and Android, the notification relay, and the packages they share.
 
+**APK:** [android/dev-latest](https://github.com/bnbcast/opencode-mobile/releases/tag/android/dev-latest) · [all releases](https://github.com/bnbcast/opencode-mobile/releases)
+
 > ## This fork: self-hosted, telemetry-free
 >
 > Unofficial fork by [bnbcast](https://github.com/bnbcast) of

@@ -103,4 +103,9 @@
     <string name="app_server_form_hint_new">วางลิงก์ที่ได้จาก `opencode pair --remote` เพื่อจับคู่ หรือใช้ที่อยู่และรหัสผ่านของเซิร์ฟเวอร์ OpenCode โดยปกติชื่อผู้ใช้คือ opencode</string>
     <string name="app_server_form_hint_edit_paired">การเปลี่ยนแปลงจะบันทึกเมื่อเชื่อมต่อเซิร์ฟเวอร์นี้สำเร็จ เซิร์ฟเวอร์นี้เคยจับคู่ไว้ รหัสผ่านจึงเป็นโทเค็นเซสชัน ให้สแกนรหัสจับคู่ใหม่แทนการเปลี่ยนรหัสผ่าน</string>
     <string name="app_server_form_hint_edit">การเปลี่ยนแปลงจะบันทึกเมื่อเชื่อมต่อเซิร์ฟเวอร์นี้สำเร็จ</string>
+    <string name="app_server_form_run_on_phone">Run on this phone</string>
+    <string name="standalone_server_title">OpenCode server</string>
+    <string name="standalone_server_channel">On-phone server</string>
+    <string name="standalone_server_starting">Starting…</string>
+    <string name="standalone_server_running">Running on this phone</string>
 </resources>

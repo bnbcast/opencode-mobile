@@ -103,4 +103,9 @@
     <string name="app_server_form_hint_new">Per l\'associazione, incolla il collegamento generato da `opencode pair --remote`, oppure usa l\'indirizzo e la password del tuo server OpenCode. Il nome utente di solito è opencode.</string>
     <string name="app_server_form_hint_edit_paired">Le modifiche vengono salvate quando il server si connette. Questo server è stato associato, quindi la password è un token di sessione: scansiona un nuovo codice di associazione anziché modificarla.</string>
     <string name="app_server_form_hint_edit">Le modifiche vengono salvate quando il server si connette.</string>
+    <string name="app_server_form_run_on_phone">Run on this phone</string>
+    <string name="standalone_server_title">OpenCode server</string>
+    <string name="standalone_server_channel">On-phone server</string>
+    <string name="standalone_server_starting">Starting…</string>
+    <string name="standalone_server_running">Running on this phone</string>
 </resources>

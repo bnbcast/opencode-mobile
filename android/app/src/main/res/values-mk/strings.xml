@@ -103,4 +103,9 @@
     <string name="app_server_form_hint_new">За спарување, залепи ја врската што ја прикажува `opencode pair --remote` или користи ги адресата и лозинката на твојот OpenCode сервер. Корисничкото име обично е opencode.</string>
     <string name="app_server_form_hint_edit_paired">Промените се зачувуваат кога серверот ќе се поврзе. Овој сервер е спарен, па лозинката е токен на сесијата; скенирај нов код за спарување наместо да ја менуваш.</string>
     <string name="app_server_form_hint_edit">Промените се зачувуваат кога серверот ќе се поврзе.</string>
+    <string name="app_server_form_run_on_phone">Run on this phone</string>
+    <string name="standalone_server_title">OpenCode server</string>
+    <string name="standalone_server_channel">On-phone server</string>
+    <string name="standalone_server_starting">Starting…</string>
+    <string name="standalone_server_running">Running on this phone</string>
 </resources>

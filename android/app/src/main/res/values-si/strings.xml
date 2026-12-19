@@ -103,4 +103,9 @@
     <string name="app_server_form_hint_new">යුගල කිරීමට `opencode pair --remote` පෙන්වන සබැඳිය අලවන්න, නැත්නම් ඔබේ OpenCode සේවාදායකයේ ලිපිනය සහ මුරපදය භාවිත කරන්න. පරිශීලක නම සාමාන්‍යයෙන් opencode වේ.</string>
     <string name="app_server_form_hint_edit_paired">මෙම සේවාදායකයට සම්බන්ධ වූ විට වෙනස්කම් සුරැකේ. මෙය යුගල කළ සේවාදායකයක් නිසා එහි මුරපදය සැසි ටෝකනයකි; එය වෙනස් කරනවා වෙනුවට නව යුගල කිරීමේ කේතයක් පරිලෝකනය කරන්න.</string>
     <string name="app_server_form_hint_edit">මෙම සේවාදායකයට සම්බන්ධ වූ විට වෙනස්කම් සුරැකේ.</string>
+    <string name="app_server_form_run_on_phone">Run on this phone</string>
+    <string name="standalone_server_title">OpenCode server</string>
+    <string name="standalone_server_channel">On-phone server</string>
+    <string name="standalone_server_starting">Starting…</string>
+    <string name="standalone_server_running">Running on this phone</string>
 </resources>

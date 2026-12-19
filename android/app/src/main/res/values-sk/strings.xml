@@ -103,4 +103,9 @@
     <string name="app_server_form_hint_new">Na spárovanie prilepte odkaz vypísaný príkazom `opencode pair --remote` alebo použite adresu a heslo svojho servera OpenCode. Používateľské meno je zvyčajne opencode.</string>
     <string name="app_server_form_hint_edit_paired">Zmeny sa uložia po pripojení k tomuto serveru. Server bol spárovaný, takže jeho heslo je token relácie. Namiesto zmeny hesla naskenujte nový párovací kód.</string>
     <string name="app_server_form_hint_edit">Zmeny sa uložia po pripojení k tomuto serveru.</string>
+    <string name="app_server_form_run_on_phone">Run on this phone</string>
+    <string name="standalone_server_title">OpenCode server</string>
+    <string name="standalone_server_channel">On-phone server</string>
+    <string name="standalone_server_starting">Starting…</string>
+    <string name="standalone_server_running">Running on this phone</string>
 </resources>

@@ -103,4 +103,9 @@
     <string name="app_server_form_hint_new">जोड्न `opencode pair --remote` ले देखाएको लिङ्क टाँस्नुहोस्, वा तपाईंको OpenCode सर्भरको ठेगाना र पासवर्ड प्रयोग गर्नुहोस्। प्रयोगकर्ता नाम प्रायः opencode हुन्छ।</string>
     <string name="app_server_form_hint_edit_paired">यो सर्भर जडान भएपछि परिवर्तनहरू सुरक्षित हुन्छन्। यो सर्भर कोडबाट जोडिएको थियो, त्यसैले यसको पासवर्ड सत्र टोकन हो; यसलाई बदल्नुको सट्टा नयाँ जोड्ने कोड स्क्यान गर्नुहोस्।</string>
     <string name="app_server_form_hint_edit">यो सर्भर जडान भएपछि परिवर्तनहरू सुरक्षित हुन्छन्।</string>
+    <string name="app_server_form_run_on_phone">Run on this phone</string>
+    <string name="standalone_server_title">OpenCode server</string>
+    <string name="standalone_server_channel">On-phone server</string>
+    <string name="standalone_server_starting">Starting…</string>
+    <string name="standalone_server_running">Running on this phone</string>
 </resources>
