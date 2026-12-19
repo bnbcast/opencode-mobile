@@ -124,7 +124,8 @@ jobs:
 
   android-dev-latest:
     needs: [changes, android]
-    if: github.ref == 'refs/heads/dev' && github.event_name == 'push' && needs.changes.outputs.android == 'true'
+    # Also on a manual dispatch of dev: this fork's push events don't start workflows.
+    if: github.ref == 'refs/heads/dev' && needs.changes.outputs.android == 'true'
     runs-on: ubuntu-24.04
     permissions:
       contents: write
