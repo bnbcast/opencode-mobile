@@ -63,8 +63,8 @@ cd android && ./gradlew :app:assembleDebug
 cd ios && keel ensure   # or scripts/ensure-project.sh
 ```
 
-CI: `.github/workflows/ci.yml` builds and tests the Android app and the relay on every
-push and pull request. Releases are manual on this fork.
+CI: `.github/workflows/ci.yml` builds and tests the Android app on every push and pull
+request. Releases are manual on this fork.
 
 ## License
 

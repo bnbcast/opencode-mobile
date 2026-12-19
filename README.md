@@ -1,6 +1,6 @@
 # OpenCode Mobile
 
-The OpenCode apps for iOS and Android, the notification relay, and the packages they share.
+The OpenCode apps for iOS and Android.
 
 **APK:** [android/dev-latest](https://github.com/bnbcast/opencode-mobile/releases/tag/android/dev-latest) · [all releases](https://github.com/bnbcast/opencode-mobile/releases)
 
@@ -45,5 +45,4 @@ The iOS app has no downloads here: it needs macOS and Xcode to build from `ios/`
 ## Branches and releases
 
 Every change merges to `dev`. Each project ships on its own, from the workflows in
-`.github/workflows`: the apps release from `dev` and are tagged `ios/v*` and `android/v*`. The relay
-deploys its dev stage from `dev`, and the live relay when `production` is fast-forwarded from `dev`.
+`.github/workflows`: the apps release from `dev` and are tagged `ios/v*` and `android/v*`.
