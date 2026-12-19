@@ -103,4 +103,9 @@
     <string name="app_server_form_hint_new">Զուգակցելու համար տեղադրեք `opencode pair --remote` հրամանի տված հղումը կամ օգտագործեք ձեր OpenCode սերվերի հասցեն ու գաղտնաբառը։ Օգտանունը սովորաբար opencode է։</string>
     <string name="app_server_form_hint_edit_paired">Փոփոխությունները կպահվեն սերվերին կապվելուց հետո։ Այս սերվերը զուգակցված է, ուստի դրա գաղտնաբառը նիստի թոքեն է․ այն փոխելու փոխարեն սկանավորեք նոր զուգակցման կոդ։</string>
     <string name="app_server_form_hint_edit">Փոփոխությունները կպահվեն սերվերին կապվելուց հետո։</string>
+    <string name="app_server_form_run_on_phone">Run on this phone</string>
+    <string name="standalone_server_title">OpenCode server</string>
+    <string name="standalone_server_channel">On-phone server</string>
+    <string name="standalone_server_starting">Starting…</string>
+    <string name="standalone_server_running">Running on this phone</string>
 </resources>

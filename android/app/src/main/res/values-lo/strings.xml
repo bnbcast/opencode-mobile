@@ -103,4 +103,9 @@
     <string name="app_server_form_hint_new">ວາງລິ້ງທີ່ `opencode pair --remote` ສະແດງເພື່ອຈັບຄູ່ ຫຼື ໃຊ້ທີ່ຢູ່ ແລະ ລະຫັດຜ່ານຂອງເຊີບເວີ OpenCode ຂອງເຈົ້າ. ຊື່ຜູ້ໃຊ້ສ່ວນໃຫຍ່ແມ່ນ opencode.</string>
     <string name="app_server_form_hint_edit_paired">ການປ່ຽນແປງຈະຖືກບັນທຶກເມື່ອເຊີບເວີນີ້ເຊື່ອມຕໍ່. ເຊີບເວີນີ້ເຄີຍຈັບຄູ່ແລ້ວ, ລະຫັດຜ່ານຈຶ່ງເປັນໂທເຄັນເຊດຊັນ; ໃຫ້ສະແກນລະຫັດຈັບຄູ່ໃໝ່ແທນການປ່ຽນມັນ.</string>
     <string name="app_server_form_hint_edit">ການປ່ຽນແປງຈະຖືກບັນທຶກເມື່ອເຊີບເວີນີ້ເຊື່ອມຕໍ່.</string>
+    <string name="app_server_form_run_on_phone">Run on this phone</string>
+    <string name="standalone_server_title">OpenCode server</string>
+    <string name="standalone_server_channel">On-phone server</string>
+    <string name="standalone_server_starting">Starting…</string>
+    <string name="standalone_server_running">Running on this phone</string>
 </resources>

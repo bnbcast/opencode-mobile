@@ -103,4 +103,9 @@
     <string name="app_server_form_hint_new">Барои ҷуфткунӣ истинодеро, ки `opencode pair --remote` нишон медиҳад, часбонед ё суроға ва пароли сервери OpenCode-и худро истифода баред. Номи корбар одатан opencode аст.</string>
     <string name="app_server_form_hint_edit_paired">Тағйирот пас аз пайваст шудани ин сервер захира мешаванд. Ин сервер ҷуфт шудааст ва паролаш токени сессия аст; ба ҷойи иваз кардани он рамзи нави ҷуфткуниро скан кунед.</string>
     <string name="app_server_form_hint_edit">Тағйирот пас аз пайваст шудани ин сервер захира мешаванд.</string>
+    <string name="app_server_form_run_on_phone">Run on this phone</string>
+    <string name="standalone_server_title">OpenCode server</string>
+    <string name="standalone_server_channel">On-phone server</string>
+    <string name="standalone_server_starting">Starting…</string>
+    <string name="standalone_server_running">Running on this phone</string>
 </resources>
