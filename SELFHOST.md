@@ -10,7 +10,12 @@ The only network traffic left is what you configure:
 | --- | --- | --- |
 | Your OpenCode server | The address you enter (LAN, tailnet, VPS) | Only server you add |
 | AI provider calls | The provider you connect in `/connect` | Only provider you pick |
-| Pairing page | `opencode.ai/pair` opened by your browser | Only when you open the QR link |
+
+Pairing needs no vendor page either: `opencode pair` on your server prints
+`https://<your-server>/auth/connect/<code>` links and a QR carrying
+`{"code","urls"}`, and the app reads both. The legacy `https://opencode.ai/pair`
+link is still parsed if pasted, but the app is no longer registered for it
+(no App Link, no associated domain), so it never opens from that page.
 
 ## What was removed
 
@@ -23,6 +28,7 @@ The only network traffic left is what you configure:
 | iOS feedback | `BELLHOP_REPORT_KEY` for `api.blhp.app` | Empty; the Send Feedback form is not offered |
 | iOS log server | `https://opencode-voice-logs.anomalyco.workers.dev` | `DeveloperMode.base` is nil; nothing uploads |
 | iOS remote notifications | `registerForRemoteNotifications()` after permission | Only when a relay is configured |
+| Pairing App Link / Universal Link | `https://opencode.ai/pair` opened the app | Not registered (no `applinks:opencode.ai`, no Android App Link); pairing works from the server's own links and QR |
 | Link previews & site icons | x.com/YouTube oEmbed, GitHub API, each site's favicon | Off; links stay tappable (`LinkPreviewClient.fetchesPreviews` / `FETCHES_PREVIEWS`) |
 | Location map images | OpenStreetMap tiles (Android), Apple Maps snapshots (iOS) | Off; the spot shows without a map (`SharedLocationSnapshots.FETCHES_TILES` / `fetchesMapTiles`) |
 | Release automation | Play/App Store/relay deploys on schedules | Manual (`workflow_dispatch`) only |

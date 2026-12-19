@@ -48,16 +48,6 @@
                 <data android:host="pair" />
                 <data android:host="connect" />
             </intent-filter>
-            <!-- https://opencode.ai/pair#… (App Link; iOS universal link). -->
-            <intent-filter android:autoVerify="true">
-                <action android:name="android.intent.action.VIEW" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="https" />
-                <data android:host="opencode.ai" />
-                <data android:path="/pair" />
-                <data android:path="/pair/" />
-            </intent-filter>
         </activity>
 
         <!-- WorkManager starts on demand with OpenCodeApplication's configuration. -->

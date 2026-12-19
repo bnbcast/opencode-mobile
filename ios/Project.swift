@@ -169,7 +169,6 @@ var openCode = AppTarget(
             appKeychain.capability,
             controlsKeychain.capability,
             notifyKeychain.capability,
-            .associatedDomains(["applinks:opencode.ai"]),
             .pushNotifications,
             .communicationNotifications,
         ]
