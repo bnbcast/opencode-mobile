@@ -172,7 +172,7 @@ class StandaloneServerService : Service() {
 
     private fun copyAsset(name: String, to: File) {
         if (to.exists() && to.length() > 0) return
-        assets.open("$ASSETS/$name").use { input -> to.outputStream().use(input::copyTo) }
+        assets.open("$ASSETS/$name").use { input -> to.outputStream().use { output -> input.copyTo(output) } }
     }
 
     private fun notification(text: String) =

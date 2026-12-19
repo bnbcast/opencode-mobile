@@ -1,5 +1,6 @@
 package ai.opencode.app
 
+import ai.opencode.core.dependencies.AppContext
 import ai.opencode.core.dependencies.DateClient
 import ai.opencode.core.dependencies.PasteboardClient
 import ai.opencode.core.dependencies.dependency
