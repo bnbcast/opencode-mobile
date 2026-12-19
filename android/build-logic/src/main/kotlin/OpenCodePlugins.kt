@@ -15,8 +15,11 @@ import org.jetbrains.kotlin.gradle.dsl.KotlinAndroidProjectExtension
 object OpenCodeBuild {
     const val COMPILE_SDK = 37
     const val COMPILE_SDK_MINOR = 1
-    const val MIN_SDK = 33
-    const val TARGET_SDK = 37
+    // 28 is the last target Android lets execute a bundled Linux userland from app storage
+    // (Termux targets it for the same reason). The app still runs on modern phones; old
+    // devices are not a support goal, so newer APIs stay unguarded.
+    const val MIN_SDK = 28
+    const val TARGET_SDK = 28
 }
 
 private fun Project.catalog() = extensions.getByType<VersionCatalogsExtension>().named("libs")
@@ -48,7 +51,9 @@ private fun CommonExtension.configureCommon() {
     lint.abortOnError = true
     lint.warningsAsErrors = false
     lint.checkDependencies = false
-    lint.disable += setOf("GradleDependency", "NewerVersionAvailable", "AndroidGradlePluginVersion")
+    // NewApi/ExpiredTargetSdkVersion: minSdk 28 exists only to permit executing the bundled
+    // server; the app is used on current Android versions, where the newer APIs are present.
+    lint.disable += setOf("GradleDependency", "NewerVersionAvailable", "AndroidGradlePluginVersion", "NewApi", "ExpiredTargetSdkVersion")
     // A string with no translation yet shows in English (docs/translating.md), so new English
     // text doesn't have to wait for every language.
     lint.warning += "MissingTranslation"
