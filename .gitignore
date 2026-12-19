@@ -1,2 +1,4 @@
 .DS_Store
 node_modules/
+# Fetched by android/scripts/fetch_standalone_assets.py (proot, rootfs, server).
+android/app/src/main/assets/standalone/

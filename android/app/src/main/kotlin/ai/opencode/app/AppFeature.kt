@@ -487,6 +487,8 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         data class SharesReceived(val shares: List<ReceivedShare>) : Action
         data object ShareErrorDismissed : Action
         data object ConnectButtonTapped : Action
+        /** Starts the server bundled in this APK and connects to it. */
+        data object RunOnThisPhoneTapped : Action
         data object AddServerTapped : Action
         data object AddServerFlowTapped : Action
         data class EditServerTapped(val server: OpenCodeServer) : Action
@@ -651,6 +653,7 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         is Action.SharesReceived -> receiveShares(action.shares, state)
         Action.ShareErrorDismissed -> Reduced(state.copy(shareError = null))
         Action.ConnectButtonTapped -> connectButtonTapped(state)
+        Action.RunOnThisPhoneTapped -> runOnThisPhone(state)
         Action.AddServerTapped -> cancelConnection(beginNewServer(state))
         Action.AddServerFlowTapped -> Reduced(openAddServerResonance(state))
         is Action.EditServerTapped -> {
@@ -720,6 +723,20 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         if (old.server == new.server || new.connectionAttempt == null) return Reduced(new)
         if (new.manualEntryDraft != null) return connect(new.copy(manualEntryDraft = new.server))
         return cancelConnection(new)
+    }
+
+    /** Starts the on-phone server and connects to it as any other server. */
+    private fun runOnThisPhone(state: State): Reduced<State, Action> {
+        val context = dependency(AppContext)
+        if (!StandaloneServer.isBundled(context)) return Reduced(state)
+        StandaloneServer.start(context)
+        return connectButtonTapped(
+            state.copy(
+                serverURL = StandaloneServer.URL,
+                username = StandaloneServer.USERNAME,
+                password = StandaloneServer.password(),
+            ),
+        )
     }
 
     private fun connectButtonTapped(state: State): Reduced<State, Action> {

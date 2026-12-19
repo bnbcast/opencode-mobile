@@ -5,6 +5,7 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
 
     <application
         android:name=".OpenCodeApplication"
@@ -49,6 +50,12 @@
                 <data android:host="connect" />
             </intent-filter>
         </activity>
+
+        <!-- The OpenCode server bundled in this APK, run on the phone itself. -->
+        <service
+            android:name=".StandaloneServerService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
 
         <!-- WorkManager starts on demand with OpenCodeApplication's configuration. -->
         <provider

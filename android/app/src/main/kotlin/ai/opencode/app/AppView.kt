@@ -120,6 +120,7 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
@@ -782,6 +783,17 @@ private fun ServerFormSheet(store: StoreOf<AppFeature.State, AppFeature.Action>)
                 staysOnConnect = connectFocus.isFocused
                 dismissKeyboard()
                 store.send(AppFeature.Action.ConnectButtonTapped)
+            }
+            if (StandaloneServer.isBundled(LocalContext.current)) {
+                Spacer(Modifier.height(8.dp))
+                OpenCodeSecondaryButton(
+                    text = stringResource(R.string.app_server_form_run_on_phone),
+                    onClick = {
+                        dismissKeyboard()
+                        store.send(AppFeature.Action.RunOnThisPhoneTapped)
+                    },
+                    modifier = Modifier.fillMaxWidth(),
+                )
             }
             Text(
                 formatted(editHint(state.editingSavedServer)),

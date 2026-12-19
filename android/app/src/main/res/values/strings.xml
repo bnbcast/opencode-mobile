@@ -40,6 +40,11 @@
     <string name="app_server_form_hide_password_description">Hide Password</string>
     <string name="app_server_form_show_password_description">Show Password</string>
     <string name="app_server_form_connect">Connect</string>
+    <string name="app_server_form_run_on_phone">Run on this phone</string>
+    <string name="standalone_server_title">OpenCode server</string>
+    <string name="standalone_server_channel">On-phone server</string>
+    <string name="standalone_server_starting">Starting…</string>
+    <string name="standalone_server_running">Running on this phone</string>
     <string name="app_server_form_save_and_connect">Save and connect</string>
 
     <!-- Custom headers -->
