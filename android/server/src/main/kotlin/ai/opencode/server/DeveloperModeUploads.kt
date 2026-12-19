@@ -102,9 +102,11 @@ object DeveloperModeUploads {
         policy: RetryPolicy,
         perform: (suspend (Request) -> Response)? = null,
     ): Boolean {
-        if (BASE.isEmpty()) return false
+        // No log server: nothing goes out. An injected transport still gets a well-formed URL.
+        if (BASE.isEmpty() && perform == null) return false
         val owner = owner()
-        val url = "$BASE/$path/$owner/${id.toString().uppercase(Locale.ROOT)}"
+        val origin = BASE.ifEmpty { "https://voice-logs.invalid" }
+        val url = "$origin/$path/$owner/${id.toString().uppercase(Locale.ROOT)}"
         return try {
             NetworkRetry.run(NetworkRetry.currentPolicy(policy), idempotency = RequestIdempotency.Idempotent, label = "PUT /$path") {
                 val request = Request.Builder().url(url).put(body.toRequestBody("application/json".toMediaType())).build()
