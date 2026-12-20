@@ -108,6 +108,5 @@
     <string name="standalone_server_channel">On-phone server</string>
     <string name="standalone_server_starting">Starting…</string>
     <string name="standalone_server_running">Running on this phone</string>
-    <string name="app_name">OpenCode</string>
     <string name="app_connection_progress_starting_server">Starting server…</string>
 </resources>
