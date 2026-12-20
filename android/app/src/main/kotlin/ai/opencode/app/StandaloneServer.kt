@@ -17,6 +17,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 import java.io.File
+import java.io.FileOutputStream
 import java.net.HttpURLConnection
 import java.net.URL
 import java.security.MessageDigest
@@ -200,22 +201,42 @@ class StandaloneServerService : Service() {
         false
     }
 
+    /** Downloads with retries; a retry resumes from the bytes already on disk. */
     private fun download(url: String, to: File, label: String) {
-        AppLog.app.info { "Standalone download starting: $label" }
+        var lastError: Exception? = null
+        for (attempt in 1..8) {
+            try {
+                transfer(url, to, label)
+                return
+            } catch (error: Exception) {
+                lastError = error
+                AppLog.app.info { "Standalone download $label attempt $attempt failed: ${error::class.java.simpleName}" }
+                Thread.sleep((attempt * 2_000).toLong())
+            }
+        }
+        throw lastError ?: IllegalStateException("Download failed")
+    }
+
+    private fun transfer(url: String, to: File, label: String) {
+        val have = if (to.exists()) to.length() else 0L
+        AppLog.app.info { "Standalone download starting: $label at $have" }
         val connection = (URL(url).openConnection() as HttpURLConnection).apply {
             instanceFollowRedirects = true
             connectTimeout = 30_000
             readTimeout = 60_000
             setRequestProperty("User-Agent", "opencode-android")
+            if (have > 0) setRequestProperty("Range", "bytes=$have-")
         }
         try {
-            if (connection.responseCode !in 200..299) throw IllegalStateException("HTTP ${connection.responseCode}")
-            val total = connection.contentLengthLong
+            val code = connection.responseCode
+            if (code !in 200..299) throw IllegalStateException("HTTP $code")
+            val resumed = code == 206 && have > 0
+            val total = if (resumed) have + connection.contentLengthLong else connection.contentLengthLong
             connection.inputStream.use { input ->
-                to.outputStream().use { output ->
+                FileOutputStream(to, resumed).use { output ->
                     val buffer = ByteArray(1 shl 20)
-                    var written = 0L
-                    var lastNotice = 0L
+                    var written = if (resumed) have else 0L
+                    var lastNotice = written
                     while (true) {
                         val read = input.read(buffer)
                         if (read < 0) break
@@ -228,6 +249,7 @@ class StandaloneServerService : Service() {
                     }
                 }
             }
+            if (total > 0 && to.length() != total) throw IllegalStateException("Short download")
         } finally {
             connection.disconnect()
         }
