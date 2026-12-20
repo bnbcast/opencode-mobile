@@ -729,7 +729,6 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
     /** Starts the on-phone server and connects to it as any other server. */
     private fun runOnThisPhone(state: State): Reduced<State, Action> {
         val context = dependency(AppContext)
-        if (!StandaloneServer.isBundled(context)) return Reduced(state)
         StandaloneServer.start(context)
         return connectButtonTapped(
             state.copy(
