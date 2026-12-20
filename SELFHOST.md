@@ -65,9 +65,9 @@ Point them at your own deployments and rebuild.
   means Android applies fewer target-level protections, and Google Play will
   not accept the APK: install it only from this repository's releases. The app
   is still sandboxed like any other app.
-- An on-phone server, once bundled, is meant to bind `127.0.0.1` only, keep a
-  random per-install password in the Keystore, and verify the SHA-256 of every
-  bundled asset before running it.
+- The on-phone server binds `127.0.0.1` only, keeps a random per-install
+  password in the Keystore, downloads its files once from this fork's
+  `standalone-assets` release, and verifies each SHA-256 before running it.
 
 ## Build
 
