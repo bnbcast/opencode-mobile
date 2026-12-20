@@ -19,7 +19,7 @@ Download an APK from the [releases](https://github.com/bnbcast/opencode-mobile/r
 | Build | Download | Use it when |
 | --- | --- | --- |
 | `dev` | [opencode-android.apk](https://github.com/bnbcast/opencode-mobile/releases/download/android/dev-latest/opencode-android.apk) | Normal use on Android 13+ |
-| `selfhost-legacy` | [opencode-android.apk](https://github.com/bnbcast/opencode-mobile/releases/download/android/selfhost-legacy/opencode-android.apk) | You want the API-28 target that an on-phone server needs (the server itself is still being added) |
+| `selfhost-legacy` | [opencode-android.apk](https://github.com/bnbcast/opencode-mobile/releases/download/android/selfhost-legacy/opencode-android.apk) | You want to run the OpenCode server on the phone itself (tap **Run on this phone**; it downloads the server once, checksum-verified) |
 
 Install it either way:
 
