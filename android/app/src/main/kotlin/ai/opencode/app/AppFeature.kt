@@ -744,6 +744,8 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         if (!client.isEnabled) return Reduced(state)
         client.start()
         val next = state.copy(
+            // Nothing to pair when the server runs here: close the onboarding over it.
+            resonance = state.resonance.copy(isPresented = false),
             serverURL = StandaloneServer.URL,
             username = StandaloneServer.USERNAME,
             password = client.password(),
