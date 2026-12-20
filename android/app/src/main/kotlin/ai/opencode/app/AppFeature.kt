@@ -624,7 +624,8 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
             if (state.connection != State.Connection.Idle || state.home != null) Reduced(state)
             else if (saved != null) connect(state.load(saved))
             // Fork: with no last-used server, start the server on this phone instead of showing the form.
-            else runOnThisPhone(state)
+            else if (dependency(StandaloneServerClient).isEnabled) runOnThisPhone(state)
+            else Reduced(state)
         }
         is Action.ForegroundChanged -> {
             if (state.isInForeground != action.isInForeground) AppLog.app.info { if (action.isInForeground) "Foreground" else "Background" }
@@ -739,11 +740,13 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
 
     /** Starts the on-phone server, waits for its port, then connects to it. */
     private fun runOnThisPhone(state: State): Reduced<State, Action> {
-        StandaloneServer.start(dependency(AppContext))
+        val client = dependency(StandaloneServerClient)
+        if (!client.isEnabled) return Reduced(state)
+        client.start()
         val next = state.copy(
             serverURL = StandaloneServer.URL,
             username = StandaloneServer.USERNAME,
-            password = StandaloneServer.password(),
+            password = client.password(),
             onPhoneStarting = true,
         )
         val wait = Effect.run<Action> { send ->

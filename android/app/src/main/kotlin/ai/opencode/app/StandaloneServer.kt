@@ -1,5 +1,8 @@
 package ai.opencode.app
 
+import ai.opencode.core.dependencies.AppContext
+import ai.opencode.core.dependencies.DependencyKey
+import ai.opencode.core.dependencies.dependency
 import ai.opencode.core.log.AppLog
 import ai.opencode.core.sharing.SharedKey
 import ai.opencode.core.sharing.shared
@@ -67,6 +70,24 @@ object StandaloneServer {
 
     fun stop(context: Context) {
         context.stopService(Intent(context, StandaloneServerService::class.java))
+    }
+}
+
+/** What the app may do with the on-phone server; tests get it off. */
+class StandaloneServerClient(
+    val isEnabled: Boolean,
+    val start: () -> Unit = {},
+    val password: () -> String = { "" },
+) {
+    companion object Key : DependencyKey<StandaloneServerClient> {
+        override val liveValue: StandaloneServerClient by lazy {
+            StandaloneServerClient(
+                isEnabled = true,
+                start = { StandaloneServer.start(dependency(AppContext)) },
+                password = { StandaloneServer.password() },
+            )
+        }
+        override val testValue = StandaloneServerClient(isEnabled = false)
     }
 }
 
