@@ -63,9 +63,12 @@ import ai.opencode.server.model.OpenCodeHomeSnapshot
 import ai.opencode.server.model.OpenCodeSession
 import ai.opencode.server.model.keepingFirstPrompts
 import ai.opencode.server.remember
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /**
  * Routes between the connection screen and Home, owns the manual server form, pairing (scan, paste,
@@ -81,6 +84,8 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         val serverURL: String = "",
         val username: String = "opencode",
         val password: String = "",
+        /** The on-phone server is starting (downloading its files or booting); the button shows it. */
+        val onPhoneStarting: Boolean = false,
         /** Blank shows the server's default name. */
         val serverName: String = "",
         /** The form's header rows, blank ones included while being typed. */
@@ -223,7 +228,7 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
             }
 
         val connectionProgressLabel: String?
-            get() = when (connection) {
+            get() = if (onPhoneStarting) localized(R.string.app_connection_progress_starting_server) else when (connection) {
                 Connection.Pairing -> localized(R.string.app_connection_progress_pairing)
                 Connection.Connecting -> localized(R.string.app_connection_progress_connecting)
                 is Connection.LoadingHome -> localized(R.string.app_connection_progress_loading_sessions)
@@ -488,8 +493,12 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         data class SharesReceived(val shares: List<ReceivedShare>) : Action
         data object ShareErrorDismissed : Action
         data object ConnectButtonTapped : Action
-        /** Starts the server bundled in this APK and connects to it. */
+        /** Starts the server on this phone and connects to it. */
         data object RunOnThisPhoneTapped : Action
+        /** The on-phone server answers on its port. */
+        data object OnPhoneServerReady : Action
+        /** The on-phone server didn't come up in time. */
+        data object OnPhoneServerFailed : Action
         data object AddServerTapped : Action
         data object AddServerFlowTapped : Action
         data class EditServerTapped(val server: OpenCodeServer) : Action
@@ -522,7 +531,7 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         data class ServerSwitchTimedOut(val attemptID: Int) : Action
     }
 
-    internal enum class CancelID { Health, Home, Notification, SystemActions, SystemSession, SwitchTimeout }
+    internal enum class CancelID { Health, Home, Notification, OnPhoneServer, SystemActions, SystemSession, SwitchTimeout }
 
     private val core = Reducer<State, Action> { state, action -> reduceCore(state, action) }
 
@@ -614,8 +623,8 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
             val saved = state.savedServer.value
             if (state.connection != State.Connection.Idle || state.home != null) Reduced(state)
             else if (saved != null) connect(state.load(saved))
-            // With no last-used server, wait for a scan or an explicit selection.
-            else Reduced(state)
+            // Fork: with no last-used server, start the server on this phone instead of showing the form.
+            else runOnThisPhone(state)
         }
         is Action.ForegroundChanged -> {
             if (state.isInForeground != action.isInForeground) AppLog.app.info { if (action.isInForeground) "Foreground" else "Background" }
@@ -655,6 +664,8 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         Action.ShareErrorDismissed -> Reduced(state.copy(shareError = null))
         Action.ConnectButtonTapped -> connectButtonTapped(state)
         Action.RunOnThisPhoneTapped -> runOnThisPhone(state)
+        Action.OnPhoneServerReady -> connectButtonTapped(state.copy(onPhoneStarting = false))
+        Action.OnPhoneServerFailed -> Reduced(state.copy(onPhoneStarting = false))
         Action.AddServerTapped -> cancelConnection(beginNewServer(state))
         Action.AddServerFlowTapped -> Reduced(openAddServerResonance(state))
         is Action.EditServerTapped -> {
@@ -726,17 +737,33 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         return cancelConnection(new)
     }
 
-    /** Starts the on-phone server and connects to it as any other server. */
+    /** Starts the on-phone server, waits for its port, then connects to it. */
     private fun runOnThisPhone(state: State): Reduced<State, Action> {
-        val context = dependency(AppContext)
-        StandaloneServer.start(context)
-        return connectButtonTapped(
-            state.copy(
-                serverURL = StandaloneServer.URL,
-                username = StandaloneServer.USERNAME,
-                password = StandaloneServer.password(),
-            ),
+        StandaloneServer.start(dependency(AppContext))
+        val next = state.copy(
+            serverURL = StandaloneServer.URL,
+            username = StandaloneServer.USERNAME,
+            password = StandaloneServer.password(),
+            onPhoneStarting = true,
         )
+        val wait = Effect.run<Action> { send ->
+            // The first run downloads the userland and the server, so allow 20 minutes.
+            val ready = withContext(Dispatchers.IO) {
+                repeat(600) {
+                    val open = runCatching {
+                        java.net.Socket().use { socket ->
+                            socket.connect(java.net.InetSocketAddress("127.0.0.1", 4096), 1_000)
+                        }
+                        true
+                    }.getOrDefault(false)
+                    if (open) return@withContext true
+                    delay(2_000)
+                }
+                false
+            }
+            send(if (ready) Action.OnPhoneServerReady else Action.OnPhoneServerFailed)
+        }.cancellable(CancelID.OnPhoneServer, cancelInFlight = true)
+        return Reduced(next, wait)
     }
 
     private fun connectButtonTapped(state: State): Reduced<State, Action> {
